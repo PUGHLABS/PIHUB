@@ -20,7 +20,7 @@ set -euo pipefail
 
 SAMBA_USER="jeff"
 NAS_MOUNT="/mnt/nas"
-PI_IP="192.168.0.22"
+PI_IP="192.168.1.24"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 SMB_CONF_SRC="${PROJECT_ROOT}/docker/samba/smb.conf"

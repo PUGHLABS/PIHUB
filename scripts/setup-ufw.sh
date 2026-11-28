@@ -11,8 +11,8 @@
 #   443/tcp   — HTTPS (Nginx TLS, future)
 #   3001/tcp  — Express API direct (PM2 mode — remove once behind Nginx)
 #   51820/udp — WireGuard VPN
-#   445/tcp   — Samba SMB (LAN only: 192.168.0.0/24)
-#   139/tcp   — Samba NetBIOS (LAN only: 192.168.0.0/24)
+#   445/tcp   — Samba SMB (LAN only: 192.168.1.0/24)
+#   139/tcp   — Samba NetBIOS (LAN only: 192.168.1.0/24)
 # =============================================================================
 
 set -euo pipefail
@@ -29,7 +29,7 @@ fatal()   { echo -e "${RED}[FATAL]${NC} $*" >&2; exit 1; }
 command -v ufw &>/dev/null || fatal "ufw not found: sudo apt install ufw"
 
 # Adjust if your LAN uses a different subnet
-LAN_SUBNET="192.168.0.0/24"
+LAN_SUBNET="192.168.1.0/24"
 
 echo ""
 echo -e "${BOLD}════════════════════════════════════════════════════════${NC}"
@@ -95,5 +95,5 @@ echo ""
 echo "  - WireGuard clients connecting on 51820/udp are on 10.13.13.0/24."
 echo "    They can reach Samba through the VPN tunnel without an extra rule."
 echo ""
-echo "  - Router setup required: forward UDP 51820 to 192.168.0.22 for VPN access."
+echo "  - Router setup required: forward UDP 51820 to 192.168.1.24 for VPN access."
 echo ""

@@ -93,7 +93,7 @@ export default function AddCameraModal({ onClose, onAdded }) {
               RTSP Main Stream * <span className="opacity-60">(4K — recording)</span>
             </label>
             <NeuInput
-              placeholder="rtsp://admin:pass@192.168.0.x/stream0"
+              placeholder="rtsp://admin:pass@192.168.1.x/stream0"
               value={form.rtsp_main}
               onChange={e => set('rtsp_main', e.target.value)}
               required
@@ -105,7 +105,7 @@ export default function AddCameraModal({ onClose, onAdded }) {
               RTSP Sub Stream * <span className="opacity-60">(low-res — live view + motion)</span>
             </label>
             <NeuInput
-              placeholder="rtsp://admin:pass@192.168.0.x/stream1"
+              placeholder="rtsp://admin:pass@192.168.1.x/stream1"
               value={form.rtsp_sub}
               onChange={e => set('rtsp_sub', e.target.value)}
               required

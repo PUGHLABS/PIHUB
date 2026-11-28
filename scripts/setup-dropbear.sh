@@ -9,7 +9,7 @@
 #   (before the OS fully starts) and unlock the LUKS drive remotely.
 #
 # After setup, the unlock workflow on every reboot is:
-#   ssh root@192.168.0.22 cryptroot-unlock
+#   ssh root@192.168.1.24 cryptroot-unlock
 #
 # Tested on: Raspberry Pi OS Lite 64-bit (Trixie / Debian 13)
 # =============================================================================
@@ -47,7 +47,7 @@ if [[ ! -f "$SSH_KEY_SOURCE" ]]; then
 fi
 
 if [[ ! -f "$SSH_KEY_SOURCE" ]]; then
-    fatal "No authorized_keys found at /home/jeff/.ssh/authorized_keys or /root/.ssh/authorized_keys.\n       Add your SSH public key first: ssh-copy-id jeff@192.168.0.22"
+    fatal "No authorized_keys found at /home/jeff/.ssh/authorized_keys or /root/.ssh/authorized_keys.\n       Add your SSH public key first: ssh-copy-id jeff@192.168.1.24"
 fi
 
 # ── Step 1: Install dropbear-initramfs ────────────────────────────────────────
@@ -141,11 +141,11 @@ echo ""
 echo "  1. Wait ~30 seconds after the Pi powers on"
 echo "  2. From your PC:"
 echo ""
-echo -e "     ${CYAN}ssh root@192.168.0.22 cryptroot-unlock${NC}"
+echo -e "     ${CYAN}ssh root@192.168.1.24 cryptroot-unlock${NC}"
 echo ""
 echo "  3. Enter your LUKS passphrase when prompted"
 echo "  4. The Pi will finish booting and drop you back to your shell"
-echo "  5. Re-SSH normally: ssh jeff@192.168.0.22"
+echo "  5. Re-SSH normally: ssh jeff@192.168.1.24"
 echo ""
 echo -e "${YELLOW}IMPORTANT:${NC}"
 echo "  • Your SSH private key must match the authorized_keys copied above"
@@ -153,5 +153,5 @@ echo "  • If your Pi's IP changes, update the ssh command accordingly"
 echo "  • Test this NOW before relying on it:"
 echo ""
 echo "      sudo reboot"
-echo "      # Wait 30s, then: ssh root@192.168.0.22 cryptroot-unlock"
+echo "      # Wait 30s, then: ssh root@192.168.1.24 cryptroot-unlock"
 echo ""

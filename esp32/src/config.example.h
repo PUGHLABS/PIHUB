@@ -9,7 +9,7 @@
 #define WIFI_PASSWORD "your-wifi-password"
 
 // ---- PiVault API ----
-#define API_HOST "192.168.0.22"        // Use IP, not .local (mDNS unreliable on some networks)
+#define API_HOST "192.168.1.24"        // Use IP, not .local (mDNS unreliable on some networks)
 #define API_PORT 3001
 #define API_ENDPOINT "/api/v1/weather/ingest"
 #define API_KEY "your-api-key"         // Must match WX_API_KEY on server

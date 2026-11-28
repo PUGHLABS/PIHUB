@@ -203,7 +203,7 @@ echo "  3. For REMOTE unlock after reboot (no monitor needed), install dropbear:
 echo "     sudo apt install dropbear-initramfs"
 echo "     sudo bash -c 'cat ~/.ssh/authorized_keys > /etc/dropbear/initramfs/authorized_keys'"
 echo "     sudo update-initramfs -u"
-echo "     # After next reboot: ssh root@192.168.0.22 cryptroot-unlock"
+echo "     # After next reboot: ssh root@192.168.1.24 cryptroot-unlock"
 echo ""
 echo "  4. Once working, update docker-compose.yml server volumes to use"
 echo "     ${MOUNT_POINT}/docker/server-data instead of the named volume."

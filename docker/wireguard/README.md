@@ -18,7 +18,7 @@ nano .env                  # Set WG_PEERS, WG_SERVERURL, etc.
 ./scripts/setup-wireguard.sh conf laptop    # Copy output to laptop
 ```
 
-Then forward **UDP port 51820** on your router to **192.168.0.22**.
+Then forward **UDP port 51820** on your router to **192.168.1.24**.
 
 ---
 
@@ -101,7 +101,7 @@ Controlled by `WG_ALLOWEDIPS` in `.env`:
 | Value | Mode | Effect |
 |-------|------|--------|
 | `0.0.0.0/0` | Full tunnel | All device traffic routes through Pi (default) |
-| `192.168.0.0/24` | Split tunnel | Only LAN traffic; internet goes direct |
+| `192.168.1.0/24` | Split tunnel | Only LAN traffic; internet goes direct |
 
 Split tunnel is faster for daily use. Full tunnel gives you privacy on public Wi-Fi.
 
@@ -124,5 +124,5 @@ sudo update-initramfs -u
 sudo reboot
 
 # After reboot, unlock remotely from your laptop:
-ssh -p 22 root@192.168.0.22 cryptroot-unlock
+ssh -p 22 root@192.168.1.24 cryptroot-unlock
 ```

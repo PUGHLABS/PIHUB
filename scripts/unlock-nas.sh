@@ -55,10 +55,14 @@ df -h "$MOUNT_POINT"
 # ── Restart Docker services that depend on NAS ────────────────────────────────
 if [[ -f "$COMPOSE_FILE" ]]; then
   echo ""
-  warn "Restarting Docker services (samba, server)..."
-  sudo docker compose -f "$COMPOSE_FILE" restart samba server 2>/dev/null \
-    || sudo docker compose -f "$COMPOSE_FILE" up -d samba server
-  info "Docker services restarted"
+  # Samba runs on the host (apt), not in Docker. The server container must be
+  # RECREATED, not just restarted: if it started before the drive was mounted,
+  # its bind mounts point at the empty SD-card dirs under /mnt/nas and it would
+  # keep writing there (this happened 2026-11; the DB silently lived on the SD card).
+  warn "Restarting Samba and recreating the server container..."
+  sudo systemctl restart smbd
+  sudo docker compose -f "$COMPOSE_FILE" up -d --force-recreate --no-deps server
+  info "Samba restarted, server container recreated on the NAS drive"
 else
   warn "docker-compose.yml not found at ${COMPOSE_FILE} — restart containers manually if needed"
 fi

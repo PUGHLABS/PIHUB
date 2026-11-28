@@ -21,7 +21,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 CERTS_DIR="${PROJECT_ROOT}/docker/nginx/certs"
 
-PI_IP="192.168.0.22"
+PI_IP="192.168.1.24"
 PI_HOSTNAME="pivault"
 CERT_DAYS=3650   # ~10 years
 
